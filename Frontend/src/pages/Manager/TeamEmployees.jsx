@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Users, AlertCircle, Hash, Briefcase } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const TeamEmployees = () => {
   const { user, token } = useAuth();
@@ -13,7 +14,7 @@ const TeamEmployees = () => {
   useEffect(() => {
     const fetchEmployees = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/v1/Allemployee", {
+        const res = await axios.get(`${API_BASE_URL}/api/v1/Allemployee`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const all = res.data.employee || [];

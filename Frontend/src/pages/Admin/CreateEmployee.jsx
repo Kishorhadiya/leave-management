@@ -3,6 +3,7 @@ import { UserPlus, AlertCircle, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const CreateEmployee = () => {
   const { token } = useAuth();
@@ -45,7 +46,7 @@ const CreateEmployee = () => {
   const fetchManagers = async () => {
     setFetchingMgr(true);
     try {
-      const res = await axios.get("http://localhost:5000/api/v1/Allemployee", {
+      const res = await axios.get(`${API_BASE_URL}/api/v1/Allemployee`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const mgrs = (res.data.employee || []).filter(
@@ -94,7 +95,7 @@ const CreateEmployee = () => {
         managerid: form.role === "employee" && form.managerid ? form.managerid : null,
       };
 
-      await axios.post("http://localhost:5000/api/v1/createemployee", payload, {
+      await axios.post(`${API_BASE_URL}/api/v1/createemployee`, payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

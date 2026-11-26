@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Building2, AlertCircle, ShieldCheck } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api.js";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ const Login = () => {
 
     try {
       if (isAdminRegister) {
-        const res = await axios.post("http://localhost:5000/api/v1/adminlogin", {
+        const res = await axios.post(`${API_BASE_URL}/api/v1/adminlogin`, {
           email: form.email,
           password: form.password,
           role: "admin",
@@ -34,7 +35,7 @@ const Login = () => {
         login(res.data.admin, res.data.token);
         navigate("/admin/dashboard");
       } else {
-        const res = await axios.post("http://localhost:5000/api/v1/login", {
+        const res = await axios.post(`${API_BASE_URL}/api/v1/login`, {
           email: form.email,
           password: form.password,
         });

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FilePlus, AlertCircle, CheckCircle2 } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const ApplyLeave = () => {
   const { token } = useAuth();
@@ -31,7 +32,7 @@ const ApplyLeave = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/v1/leaveApply",
+        `${API_BASE_URL}/api/v1/leaveApply`,
         { startdate: form.startdate, enddate: form.enddate, reason: form.reason },
         { headers: { Authorization: `Bearer ${token}` } }
       );

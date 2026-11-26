@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const ManageEmployees = () => {
   const { token } = useAuth();
@@ -40,7 +41,7 @@ const ManageEmployees = () => {
   const fetchEmployees = async () => {
     setLoading(true);
     try {
-      const res = await axios.get("http://localhost:5000/api/v1/Allemployee", {
+      const res = await axios.get(`${API_BASE_URL}/api/v1/Allemployee`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setEmployees(res.data.employee || []);
@@ -74,7 +75,7 @@ const ManageEmployees = () => {
     setEditError("");
     try {
       const res = await axios.post(
-        `http://localhost:5000/api/v1/employeeupdate/${editEmp.empid}`,
+        `${API_BASE_URL}/api/v1/employeeupdate/${editEmp.empid}`,
         editForm,
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -105,7 +106,7 @@ const ManageEmployees = () => {
     setDeleteLoading(true);
     try {
       await axios.post(
-        `http://localhost:5000/api/v1/employeedelete/${deleteTarget.empid}`,
+        `${API_BASE_URL}/api/v1/employeedelete/${deleteTarget.empid}`,
         { empid: deleteTarget.empid },
         { headers: { Authorization: `Bearer ${token}` } },
       );

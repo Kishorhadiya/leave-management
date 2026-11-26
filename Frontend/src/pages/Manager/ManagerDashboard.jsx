@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Users, Clock, CheckCircle2, XCircle, UserCheck } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const formatDate = (dateStr) => {
   if (!dateStr) return "-";
@@ -24,7 +25,7 @@ const ManagerDashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/v1/teamLeaves", {
+        const res = await axios.get(`${API_BASE_URL}/api/v1/teamLeaves`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setTeamLeaves(res.data.leaves || []);

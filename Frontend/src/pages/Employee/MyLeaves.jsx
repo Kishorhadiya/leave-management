@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { CalendarDays, AlertCircle } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const formatDate = (dateStr) => {
   if (!dateStr) return "-";
@@ -25,7 +26,7 @@ const MyLeaves = () => {
   useEffect(() => {
     const fetchLeaves = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/v1/myLeaves", {
+        const res = await axios.get(`${API_BASE_URL}/api/v1/myLeaves`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setLeaves(res.data.leaves || []);

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { CalendarDays, Clock, CheckCircle2, XCircle, User, Briefcase, Mail, Hash } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const formatDate = (dateStr) => {
   if (!dateStr) return "-";
@@ -26,10 +27,10 @@ const EmployeeDashboard = () => {
     const fetchData = async () => {
       try {
         const [empRes, leaveRes] = await Promise.all([
-          axios.get(`http://localhost:5000/api/v1/singlemp/${user.empid || user.userid}`, {
+          axios.get(`${API_BASE_URL}/api/v1/singlemp/${user.empid || user.userid}`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get("http://localhost:5000/api/v1/myLeaves", {
+          axios.get(`${API_BASE_URL}/api/v1/myLeaves`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ClipboardList, CheckCircle2, XCircle, AlertCircle } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const formatDate = (dateStr) => {
   if (!dateStr) return "-";
@@ -37,7 +38,7 @@ const TeamLeaves = () => {
   const fetchLeaves = async () => {
     setLoading(true);
     try {
-      const res = await axios.get("http://localhost:5000/api/v1/teamLeaves", {
+      const res = await axios.get(`${API_BASE_URL}/api/v1/teamLeaves`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setLeaves(res.data.leaves || []);
@@ -77,7 +78,7 @@ const TeamLeaves = () => {
 
     try {
       await axios.post(
-        `http://localhost:5000/api/v1/LeaveApprove/${modalLeaveId}`,
+        `${API_BASE_URL}/api/v1/LeaveApprove/${modalLeaveId}`,
         { remarks, status: modalAction },
         { headers: { Authorization: `Bearer ${token}` } }
       );

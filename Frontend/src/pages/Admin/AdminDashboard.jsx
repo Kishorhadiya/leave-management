@@ -3,6 +3,7 @@ import { Users, UserCheck, UserPlus, Briefcase, TrendingUp } from "lucide-react"
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../../context/AuthContext";
+import API_BASE_URL from "../../config/api.js";
 
 const AdminDashboard = () => {
   const { token } = useAuth();
@@ -14,7 +15,7 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/v1/Allemployee", {
+        const res = await axios.get(`${API_BASE_URL}/api/v1/Allemployee`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setEmployees(res.data.employee || []);

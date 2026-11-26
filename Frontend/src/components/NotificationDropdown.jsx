@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Bell } from "lucide-react";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
+import API_BASE_URL from "../config/api.js";
 
 const NotificationDropdown = () => {
   const { token, user } = useAuth();
@@ -12,7 +13,7 @@ const NotificationDropdown = () => {
 
   const getNotifications = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/v1/", {
+      const res = await axios.get(`${API_BASE_URL}/api/v1/`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setNotifications(res.data.Notification || res.data.notifications || []);
@@ -28,7 +29,7 @@ const NotificationDropdown = () => {
   const markAllRead = async () => {
     try {
       await axios.patch(
-        "http://localhost:5000/api/v1/read-all",
+        `${API_BASE_URL}/api/v1/read-all`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -41,7 +42,7 @@ const NotificationDropdown = () => {
   const markOneRead = async (id) => {
     try {
       await axios.patch(
-        `http://localhost:5000/api/v1/read/${id}`,
+        `${API_BASE_URL}/api/v1/read/${id}`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
